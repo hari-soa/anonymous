@@ -1,0 +1,103 @@
+openapi: 3.1.0
+info:
+  title: Anonymous journal API
+  version: 1.0.0
+  description: Public journal where anyone can write and read. Published entries cannot be edited or deleted.
+paths:
+  /health:
+    get:
+      summary: Check that the API is running
+      responses:
+        "200":
+          description: The API is running
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+  /entries:
+    get:
+      summary: List entries, newest first, 20 at a time
+      parameters:
+        - name: before
+          in: query
+          required: false
+          description: Value of nextCursor from the previous response
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          description: A list of entries
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EntryList"
+        "400":
+          $ref: "#/components/responses/Error"
+    post:
+      summary: Publish an entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewEntry"
+      responses:
+        "201":
+          description: The published entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Entry"
+        "400":
+          $ref: "#/components/responses/Error"
+        "413":
+          $ref: "#/components/responses/Error"
+components:
+  responses:
+    Error:
+      description: The request was refused
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+  schemas:
+    NewEntry:
+      type: object
+      required: [title, content]
+      properties:
+        title:
+          type: string
+          maxLength: 120
+          example: My year 2026
+        content:
+          type: string
+          example: It has been a long and beautiful year.
+    Entry:
+      allOf:
+        - $ref: "#/components/schemas/NewEntry"
+        - type: object
+          required: [id, createdAt]
+          properties:
+            id:
+              type: integer
+            createdAt:
+              type: string
+              format: date-time
+    EntryList:
+      type: object
+      required: [entries, nextCursor]
+      properties:
+        entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/Entry"
+        nextCursor:
+          type: [integer, "null"]
