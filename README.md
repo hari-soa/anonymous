@@ -19,3 +19,11 @@ Once a thought is published, it stays.
 | `GET /docs` | Interactive documentation of the API |
 
 Each entry keeps its title, its content, and the date and time it was published. Nothing about its author is saved in the journal.
+
+## Protection
+
+To keep the journal calm, publishing is limited: a few entries per visitor, and a maximum for everyone, every ten minutes.
+
+## Rights
+
+Copyright (c) 2026 Harisoa. All rights reserved. See [LICENSE](LICENSE).
