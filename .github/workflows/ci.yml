@@ -13,7 +13,7 @@ jobs:
         image: postgres:17
         env:
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: anonymous
+          POSTGRES_DB: ghosary
         ports:
           - 5432:5432
         options: >-
