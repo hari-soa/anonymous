@@ -1,7 +1,5 @@
 import { Pool } from "pg";
-import { Entry, EntryModel } from "./entry";
-
-export const PAGE_SIZE = 20;
+import { Entry, NewEntry } from "../model/entry";
 
 type EntryRow = {
   id: number;
@@ -10,27 +8,30 @@ type EntryRow = {
   created_at: Date;
 };
 
+export type EntryRepository = {
+  findNewest: (before: number | null, limit: number) => Promise<Entry[]>;
+  create: (entry: NewEntry) => Promise<Entry>;
+};
+
 const toEntry = (row: EntryRow): Entry => ({
   id: row.id,
   title: row.title,
   content: row.content,
-  createdAt: row.created_at.toISOString(),
+  createdAt: row.created_at,
 });
 
-export const createEntryModel = (pool: Pool): EntryModel => ({
-  list: async (before) => {
+export const createEntryRepository = (pool: Pool): EntryRepository => ({
+  findNewest: async (before, limit) => {
     const { rows } = await pool.query<EntryRow>(
       `SELECT id, title, content, created_at
        FROM entries
        WHERE $1::INTEGER IS NULL OR id < $1::INTEGER
        ORDER BY id DESC
        LIMIT $2`,
-      [before, PAGE_SIZE + 1],
+      [before, limit],
     );
-    const entries = rows.slice(0, PAGE_SIZE).map(toEntry);
-    const hasMore = rows.length > PAGE_SIZE;
 
-    return { entries, nextCursor: hasMore ? entries[entries.length - 1].id : null };
+    return rows.map(toEntry);
   },
 
   create: async ({ title, content }) => {
