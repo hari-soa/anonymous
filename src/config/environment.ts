@@ -5,6 +5,7 @@ export const readEnvironment = (variables: NodeJS.ProcessEnv) => {
 
   return {
     port: Number(variables.PORT || 4000),
+    publicUrl: variables.RENDER_EXTERNAL_URL || "",
     database: {
       host,
       port: Number(variables.DB_PORT || 5432),
