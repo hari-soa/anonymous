@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: Anonymous journal API
+  title: Ghosary API
   version: 1.0.0
   description: Public journal where anyone can write and read. Published entries cannot be edited or deleted.
 paths:
