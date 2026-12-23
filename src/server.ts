@@ -1,8 +1,8 @@
 import { createApp } from "./app";
-import { applySchema, createPool } from "./database/database";
+import { applySchema, createPool } from "./db/database";
 import { readEnvironment } from "./config/environment";
 import { startKeepAwake } from "./config/keepAwake";
-import { createEntryModel } from "./models/entryModel";
+import { createEntryRepository } from "./repositories/entryRepository";
 
 const startServer = async () => {
   const { port, publicUrl, database } = readEnvironment(process.env);
@@ -10,7 +10,7 @@ const startServer = async () => {
 
   await applySchema(pool);
 
-  createApp(createEntryModel(pool)).listen(port, () => {
+  createApp(createEntryRepository(pool)).listen(port, () => {
     console.log(`Journal API listening on port ${port}`);
     startKeepAwake(publicUrl);
   });
