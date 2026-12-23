@@ -1,5 +1,5 @@
 import { Pool } from "pg";
-import { Entry, EntryRepository } from "./entry";
+import { Entry, EntryModel } from "./entry";
 
 export const PAGE_SIZE = 20;
 
@@ -17,7 +17,7 @@ const toEntry = (row: EntryRow): Entry => ({
   createdAt: row.created_at.toISOString(),
 });
 
-export const createEntryRepository = (pool: Pool): EntryRepository => ({
+export const createEntryModel = (pool: Pool): EntryModel => ({
   list: async (before) => {
     const { rows } = await pool.query<EntryRow>(
       `SELECT id, title, content, created_at

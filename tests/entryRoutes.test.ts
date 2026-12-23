@@ -1,9 +1,9 @@
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createApp } from "../src/app";
-import { Entry, EntryRepository } from "../src/entries/entry";
+import { Entry, EntryModel } from "../src/models/entry";
 
-const createMemoryRepository = (): EntryRepository => {
+const createMemoryModel = (): EntryModel => {
   const entries: Entry[] = [];
 
   return {
@@ -18,7 +18,7 @@ const createMemoryRepository = (): EntryRepository => {
 
 describe("entries endpoints", () => {
   it("publishes then lists an entry", async () => {
-    const app = createApp(createMemoryRepository());
+    const app = createApp(createMemoryModel());
 
     await request(app).post("/entries").send({ title: "Today", content: "Calm" }).expect(201);
     const response = await request(app).get("/entries").expect(200);
@@ -27,19 +27,19 @@ describe("entries endpoints", () => {
   });
 
   it("refuses an empty entry", async () => {
-    await request(createApp(createMemoryRepository())).post("/entries").send({}).expect(400);
+    await request(createApp(createMemoryModel())).post("/entries").send({}).expect(400);
   });
 
   it("refuses an entry that is too large", async () => {
     const content = "a".repeat(1_100_000);
 
-    await request(createApp(createMemoryRepository()))
+    await request(createApp(createMemoryModel()))
       .post("/entries")
       .send({ title: "Big", content })
       .expect(413);
   });
 
   it("offers no way to delete a published entry", async () => {
-    await request(createApp(createMemoryRepository())).delete("/entries/1").expect(404);
+    await request(createApp(createMemoryModel())).delete("/entries/1").expect(404);
   });
 });

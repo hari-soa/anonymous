@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseCursor, parseNewEntry, TITLE_MAX_LENGTH } from "../src/entries/entryValidation";
+import { parseCursor, parseNewEntry, TITLE_MAX_LENGTH } from "../src/validators/entryValidation";
 
 describe("parseNewEntry", () => {
   it("trims the title and keeps the indentation of the content", () => {

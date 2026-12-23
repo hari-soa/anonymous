@@ -1,4 +1,4 @@
-import { NewEntry } from "./entry";
+import { NewEntry } from "../models/entry";
 
 export const TITLE_MAX_LENGTH = 120;
 
