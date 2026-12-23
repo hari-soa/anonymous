@@ -13,7 +13,7 @@ export type EntryList = {
   nextCursor: number | null;
 };
 
-export type EntryRepository = {
+export type EntryModel = {
   list: (before: number | null) => Promise<EntryList>;
   create: (entry: NewEntry) => Promise<Entry>;
 };
