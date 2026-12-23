@@ -1,4 +1,5 @@
 import express, { ErrorRequestHandler } from "express";
+import { createDocsRouter } from "./docs/docsRouter";
 import { EntryRepository } from "./entries/entry";
 import { createEntryRouter } from "./entries/entryRouter";
 
@@ -23,6 +24,7 @@ export const createApp = (repository: EntryRepository) => {
     response.json({ status: "ok" });
   });
   app.use("/entries", createEntryRouter(repository));
+  app.use("/docs", createDocsRouter());
   app.use(handleError);
 
   return app;
