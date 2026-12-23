@@ -6,7 +6,7 @@ import { parse } from "yaml";
 
 const SPECIFICATION_PATH = join(process.cwd(), "openapi.yaml");
 
-export const createDocsRouter = () => {
+export const createDocsRoutes = () => {
   const specification = parse(readFileSync(SPECIFICATION_PATH, "utf8"));
   const router = Router();
 
