@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { Pool, PoolConfig } from "pg";
 
-const SCHEMA_PATH = join(process.cwd(), "database", "schema.sql");
+const SCHEMA_PATH = join(process.cwd(), "src", "database", "schema.sql");
 
 export const createPool = (config: PoolConfig) => {
   const pool = new Pool(config);
