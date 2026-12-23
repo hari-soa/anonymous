@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: anonymous-api
+    name: ghosary-api
     runtime: node
     plan: free
     buildCommand: npm ci --include=dev && npm run build

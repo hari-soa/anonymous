@@ -11,7 +11,7 @@ export const readEnvironment = (variables: NodeJS.ProcessEnv) => {
       port: Number(variables.DB_PORT || 5432),
       user: variables.DB_USER || "postgres",
       password: variables.DB_PASSWORD || "postgres",
-      database: variables.DB_NAME || "anonymous",
+      database: variables.DB_NAME || "ghosary",
       ssl: !LOCAL_HOSTS.includes(host),
     },
   };

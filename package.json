@@ -1,7 +1,7 @@
 {
-  "name": "anonymous",
+  "name": "ghosary",
   "version": "1.0.0",
-  "description": "API of a public anonymous journal",
+  "description": "API of Ghosary, a public journal",
   "private": true,
   "main": "dist/server.js",
   "engines": {
