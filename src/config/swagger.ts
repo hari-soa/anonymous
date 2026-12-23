@@ -3,7 +3,7 @@ import { join } from "node:path";
 import swaggerUi from "swagger-ui-express";
 import { parse } from "yaml";
 
-const SPECIFICATION_PATH = join(process.cwd(), "openapi.yaml");
+const SPECIFICATION_PATH = join(process.cwd(), "docs", "openapi.yaml");
 
 export const createSwaggerHandlers = () => {
   const specification = parse(readFileSync(SPECIFICATION_PATH, "utf8"));
