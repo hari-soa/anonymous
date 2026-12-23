@@ -1,10 +1,10 @@
 import { Pool } from "pg";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { applySchema, createPool } from "../src/config/database";
+import { applySchema, createPool } from "../src/database/database";
 import { readEnvironment } from "../src/config/environment";
-import { createEntryRepository, PAGE_SIZE } from "../src/entries/entryRepository";
+import { createEntryModel, PAGE_SIZE } from "../src/models/entryModel";
 
-describe.skipIf(!process.env.DB_HOST)("entry repository", () => {
+describe.skipIf(!process.env.DB_HOST)("entry model", () => {
   let pool: Pool;
 
   beforeAll(async () => {
@@ -21,23 +21,23 @@ describe.skipIf(!process.env.DB_HOST)("entry repository", () => {
   });
 
   it("saves an entry in any language with its date", async () => {
-    const repository = createEntryRepository(pool);
+    const model = createEntryModel(pool);
 
-    const entry = await repository.create({ title: "Taona 2026", content: "Salama 🌸\n日記" });
+    const entry = await model.create({ title: "Taona 2026", content: "Salama 🌸\n日記" });
 
     expect(entry.content).toBe("Salama 🌸\n日記");
     expect(Number.isNaN(Date.parse(entry.createdAt))).toBe(false);
   });
 
   it("lists the newest entries first and paginates", async () => {
-    const repository = createEntryRepository(pool);
+    const model = createEntryModel(pool);
 
     for (let index = 1; index <= PAGE_SIZE + 1; index += 1) {
-      await repository.create({ title: `Entry ${index}`, content: "Hello" });
+      await model.create({ title: `Entry ${index}`, content: "Hello" });
     }
 
-    const firstList = await repository.list(null);
-    const secondList = await repository.list(firstList.nextCursor);
+    const firstList = await model.list(null);
+    const secondList = await model.list(firstList.nextCursor);
 
     expect(firstList.entries[0].title).toBe(`Entry ${PAGE_SIZE + 1}`);
     expect(firstList.entries).toHaveLength(PAGE_SIZE);
