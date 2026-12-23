@@ -3,6 +3,7 @@ import { createSwaggerHandlers } from "./config/swagger";
 import { createEntryController } from "./controllers/entryController";
 import { checkHealth } from "./controllers/healthController";
 import { handleError } from "./middlewares/errorHandler";
+import { limitPublishing, securityHeaders } from "./middlewares/security";
 import { EntryRepository } from "./repositories/entryRepository";
 import { createEntryService } from "./services/entryService";
 
@@ -12,12 +13,13 @@ export const createApp = (repository: EntryRepository) => {
   const app = express();
   const { listEntries, publishEntry } = createEntryController(createEntryService(repository));
 
-  app.disable("x-powered-by");
+  app.set("trust proxy", true);
+  app.use(securityHeaders());
   app.use(express.json({ limit: BODY_LIMIT }));
 
   app.get("/health", checkHealth);
   app.get("/entries", listEntries);
-  app.post("/entries", publishEntry);
+  app.post("/entries", limitPublishing(), publishEntry);
   app.use("/docs", createSwaggerHandlers());
   app.use(handleError);
 
