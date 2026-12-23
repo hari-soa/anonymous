@@ -1,30 +1,21 @@
-import express, { ErrorRequestHandler } from "express";
-import { createDocsRouter } from "./docs/docsRouter";
-import { EntryRepository } from "./entries/entry";
-import { createEntryRouter } from "./entries/entryRouter";
+import express from "express";
+import { checkHealth } from "./controllers/healthController";
+import { handleError } from "./middlewares/errorHandler";
+import { EntryModel } from "./models/entry";
+import { createDocsRoutes } from "./routes/docsRoutes";
+import { createEntryRoutes } from "./routes/entryRoutes";
 
 const BODY_LIMIT = "1mb";
 
-const handleError: ErrorRequestHandler = (error, _request, response, _next) => {
-  const status = error.status ?? 500;
-  const message = status < 500 ? error.message : "Something went wrong";
-
-  if (status >= 500) console.error(error);
-
-  response.status(status).json({ message });
-};
-
-export const createApp = (repository: EntryRepository) => {
+export const createApp = (model: EntryModel) => {
   const app = express();
 
   app.disable("x-powered-by");
   app.use(express.json({ limit: BODY_LIMIT }));
 
-  app.get("/health", (_request, response) => {
-    response.json({ status: "ok" });
-  });
-  app.use("/entries", createEntryRouter(repository));
-  app.use("/docs", createDocsRouter());
+  app.get("/health", checkHealth);
+  app.use("/entries", createEntryRoutes(model));
+  app.use("/docs", createDocsRoutes());
   app.use(handleError);
 
   return app;
