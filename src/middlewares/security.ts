@@ -6,6 +6,7 @@ const WINDOW = 10 * 60 * 1000;
 
 export const PUBLISH_LIMIT = 10;
 export const TOTAL_PUBLISH_LIMIT = 100;
+export const SUBSCRIBE_LIMIT = 20;
 
 const createLimiter = (limit: number, keyGenerator?: () => string) =>
   rateLimit({
@@ -24,3 +25,5 @@ export const limitPublishing = () => [
   createLimiter(PUBLISH_LIMIT),
   createLimiter(TOTAL_PUBLISH_LIMIT, () => "everyone"),
 ];
+
+export const limitSubscribing = () => createLimiter(SUBSCRIBE_LIMIT);
