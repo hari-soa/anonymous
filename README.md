@@ -15,6 +15,8 @@ Once a thought is published, it stays.
 | --- | --- |
 | `GET /entries` | Reads the journal, newest first, 20 entries at a time |
 | `POST /entries` | Publishes an entry made of a title and a content |
+| `GET /push/key` | Gives the key needed to receive notifications |
+| `POST /push/subscriptions` | Registers a device that wants to be notified |
 | `GET /health` | Tells whether the journal is awake |
 | `GET /docs` | Interactive documentation of the API |
 
@@ -22,7 +24,7 @@ Each entry keeps its title, its content, and the date and time it was published.
 
 ## Notifications
 
-Those who accept notifications are told when someone writes a new page. The message never shows the title or the content.
+Those who accept notifications are told when someone writes a new page. The message never shows the title or the content. Only the address the browser gives for delivery is kept, with no name and no account.
 
 ## Protection
 
