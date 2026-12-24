@@ -20,6 +20,10 @@ Once a thought is published, it stays.
 
 Each entry keeps its title, its content, and the date and time it was published. Nothing about its author is saved in the journal.
 
+## Notifications
+
+Those who accept notifications are told when someone writes a new page. The message never shows the title or the content.
+
 ## Protection
 
 To keep the journal calm, publishing is limited: a few entries per visitor, and a maximum for everyone, every ten minutes.
