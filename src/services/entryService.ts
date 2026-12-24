@@ -4,7 +4,10 @@ import { parseCursor, parseNewEntry } from "../utils/entryValidation";
 
 export const PAGE_SIZE = 20;
 
-export const createEntryService = (repository: EntryRepository) => ({
+export const createEntryService = (
+  repository: EntryRepository,
+  announce: () => Promise<void> = async () => {},
+) => ({
   listEntries: async (before: unknown) => {
     const found = await repository.findNewest(parseCursor(before), PAGE_SIZE + 1);
     const entries = found.slice(0, PAGE_SIZE);
@@ -13,7 +16,13 @@ export const createEntryService = (repository: EntryRepository) => ({
     return toEntryListDto(entries, hasMore ? entries[entries.length - 1].id : null);
   },
 
-  publishEntry: async (body: unknown) => toEntryDto(await repository.create(parseNewEntry(body))),
+  publishEntry: async (body: unknown) => {
+    const entry = await repository.create(parseNewEntry(body));
+
+    announce().catch((error) => console.error("Notifications failed", error.message));
+
+    return toEntryDto(entry);
+  },
 });
 
 export type EntryService = ReturnType<typeof createEntryService>;
